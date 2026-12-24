@@ -1,0 +1,6 @@
+{
+  "name": "SHIKDER SHOP",
+  "description": "SHIKDER SHOP — Premium glass-crafted single-vendor e-commerce platform for Bangladesh with bilingual English & Bengali support, BDT pricing, animated shopping experience, PWA support, and full admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

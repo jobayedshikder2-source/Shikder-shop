@@ -1,0 +1,405 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-accent: #0284c7;
+  --brand-accent-hover: #0369a1;
+  --brand-accent-soft: rgba(14, 165, 233, 0.14);
+  --brand-radius: 20px;
+  --glass-blur: 24px;
+
+  /* Crystalline glacial water palette (Light) */
+  --surface-canvas: #e5f2f9;
+  --surface-glass: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(232, 246, 255, 0.34) 52%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  --surface-glass-strong: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(234, 247, 255, 0.66) 55%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  --surface-glass-subtle: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(224, 242, 254, 0.24) 100%
+  );
+  --border-glass: rgba(255, 255, 255, 0.78);
+  --border-hairline: rgba(14, 116, 144, 0.14);
+  --shadow-glass:
+    0 18px 46px -16px rgba(2, 62, 102, 0.18),
+    0 2px 8px -2px rgba(14, 165, 233, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(14, 165, 233, 0.16),
+    inset 0 -14px 28px -18px rgba(56, 189, 248, 0.22);
+  --shadow-glass-hover:
+    0 24px 56px -16px rgba(2, 62, 102, 0.24),
+    0 4px 14px -2px rgba(14, 165, 233, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(14, 165, 233, 0.24),
+    inset 0 -18px 32px -18px rgba(56, 189, 248, 0.3);
+
+  --ink-primary: #062133;
+  --ink-secondary: #284b63;
+  --ink-muted: #4f7088;
+}
+
+.dark {
+  --brand-accent: #38bdf8;
+  --brand-accent-hover: #7dd3fc;
+  --brand-accent-soft: rgba(56, 189, 248, 0.18);
+
+  /* Deep oceanic liquid glass palette (Dark) */
+  --surface-canvas: #04131f;
+  --surface-glass: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(12, 74, 110, 0.22) 50%,
+    rgba(6, 36, 56, 0.34) 100%
+  );
+  --surface-glass-strong: linear-gradient(
+    148deg,
+    rgba(14, 52, 78, 0.78) 0%,
+    rgba(7, 32, 50, 0.84) 60%,
+    rgba(12, 46, 70, 0.82) 100%
+  );
+  --surface-glass-subtle: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(14, 116, 144, 0.12) 100%
+  );
+  --border-glass: rgba(186, 230, 253, 0.24);
+  --border-hairline: rgba(125, 211, 252, 0.14);
+  --shadow-glass:
+    0 20px 52px -14px rgba(0, 8, 18, 0.68),
+    inset 0 1.5px 0 rgba(224, 242, 254, 0.26),
+    inset 1px 0 0 rgba(186, 230, 253, 0.14),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.2),
+    inset 0 -16px 32px -18px rgba(14, 165, 233, 0.22);
+  --shadow-glass-hover:
+    0 26px 64px -14px rgba(0, 8, 18, 0.78),
+    inset 0 1.5px 0 rgba(224, 242, 254, 0.38),
+    inset 1px 0 0 rgba(186, 230, 253, 0.22),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.3),
+    inset 0 -20px 36px -18px rgba(56, 189, 248, 0.3);
+
+  --ink-primary: #f0f9ff;
+  --ink-secondary: #bae6fd;
+  --ink-muted: #7aa5c2;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+html[lang="bn"] {
+  font-family: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gently drifting aquatic caustic pools behind the water glass panes */
+@keyframes water-caustics-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.glass-backdrop {
+  position: fixed;
+  inset: -6%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 42% at 14% 12%, rgba(56, 189, 248, 0.34), transparent 62%),
+    radial-gradient(42% 38% at 86% 14%, rgba(20, 184, 166, 0.24), transparent 60%),
+    radial-gradient(50% 44% at 68% 82%, rgba(14, 165, 233, 0.28), transparent 64%),
+    radial-gradient(44% 40% at 22% 78%, rgba(125, 211, 252, 0.32), transparent 60%),
+    radial-gradient(36% 32% at 50% 42%, rgba(255, 255, 255, 0.65), transparent 65%),
+    linear-gradient(160deg, #dff0fa 0%, #eff8fd 48%, #d6ecf7 100%);
+  animation: water-caustics-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dark .glass-backdrop {
+  background:
+    radial-gradient(48% 44% at 16% 10%, rgba(14, 165, 233, 0.3), transparent 62%),
+    radial-gradient(42% 38% at 86% 16%, rgba(20, 184, 166, 0.2), transparent 60%),
+    radial-gradient(52% 46% at 72% 84%, rgba(2, 132, 199, 0.26), transparent 64%),
+    radial-gradient(44% 40% at 18% 82%, rgba(56, 189, 248, 0.16), transparent 60%),
+    linear-gradient(160deg, #03101a 0%, #061c2c 50%, #082438 100%);
+}
+
+/* Water Glass surface primitives with meniscus highlights & liquid sheen */
+.glass-panel {
+  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(195%) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(195%) brightness(1.04);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--brand-radius);
+}
+
+.dark .glass-panel {
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%) brightness(1.06);
+}
+
+.glass-panel-strong {
+  position: relative;
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(calc(var(--glass-blur) + 8px)) saturate(205%) brightness(1.05);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 8px)) saturate(205%) brightness(1.05);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--brand-radius);
+}
+
+.glass-panel-subtle {
+  background: var(--surface-glass-subtle);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 6px 18px -10px rgba(2, 62, 102, 0.14);
+  border-radius: calc(var(--brand-radius) - 4px);
+}
+
+.dark .glass-panel-subtle {
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.16),
+    0 8px 20px -10px rgba(0, 8, 18, 0.45);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(14, 116, 144, 0.2);
+  box-shadow: inset 0 1.5px 3px rgba(2, 62, 102, 0.06), inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+  color: var(--ink-primary);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.dark .glass-input {
+  background: rgba(6, 28, 44, 0.52);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  box-shadow: inset 0 1.5px 4px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(186, 230, 253, 0.08);
+  color: var(--ink-primary);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px var(--brand-accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(232, 246, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 10px 30px -16px rgba(2, 62, 102, 0.22),
+    inset 0 -1px 0 rgba(14, 165, 233, 0.14);
+}
+
+.dark .glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 34, 54, 0.72) 0%,
+    rgba(4, 20, 34, 0.62) 100%
+  );
+  border-bottom: 1px solid rgba(186, 230, 253, 0.18);
+  box-shadow:
+    0 12px 34px -16px rgba(0, 6, 14, 0.72),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.14);
+}
+
+/* Primary Liquid Water-Glass CTA Button */
+.btn-accent {
+  background: linear-gradient(
+    145deg,
+    #0ea5e9 0%,
+    var(--brand-accent) 55%,
+    #0369a1 100%
+  );
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 10px 26px -10px rgba(2, 132, 199, 0.55),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 6px rgba(3, 105, 161, 0.35);
+}
+
+.btn-accent:hover {
+  background: linear-gradient(
+    145deg,
+    #38bdf8 0%,
+    var(--brand-accent-hover) 60%,
+    #075985 100%
+  );
+  box-shadow:
+    0 14px 32px -10px rgba(2, 132, 199, 0.68),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62);
+}
+
+.dark .btn-accent {
+  background: linear-gradient(
+    145deg,
+    #7dd3fc 0%,
+    #38bdf8 52%,
+    #0284c7 100%
+  );
+  color: #032136;
+  font-weight: 600;
+  border: 1px solid rgba(224, 242, 254, 0.55);
+}
+
+/* Crystalline water ripple animation for AnimatedButton */
+@keyframes shikder-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+.shikder-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  transform: scale(0);
+  animation: shikder-ripple 580ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.62) 0%, rgba(186, 230, 253, 0.25) 60%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Water shimmer for loading skeletons */
+@keyframes shikder-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.glass-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(125, 211, 252, 0.16) 25%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(125, 211, 252, 0.16) 75%
+  );
+  background-size: 200% 100%;
+  animation: shikder-shimmer 1.5s infinite ease-in-out;
+}
+
+.dark .glass-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 116, 144, 0.2) 25%,
+    rgba(125, 211, 252, 0.24) 50%,
+    rgba(14, 116, 144, 0.2) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Touch ergonomics & safe-area utilities for phones and tablets */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent accidental iOS zoom on input focus while staying crisp on PC */
+@media (max-width: 639px) {
+  .glass-input {
+    font-size: 16px;
+  }
+}
+
+/* Smooth glass scrollbars on desktop */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(14, 116, 144, 0.24);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(125, 211, 252, 0.22);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glass-backdrop,
+  .glass-skeleton,
+  .shikder-ripple {
+    animation: none;
+  }
+}
